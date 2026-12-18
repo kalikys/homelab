@@ -33,6 +33,14 @@ variable "cloudflare_zone" {
   default     = "kalik8s.com"
 }
 
+# TODO(owner): set to the Zone ID of lumolab.club (Cloudflare dashboard -> lumolab.club -> Overview -> API, Zone ID)
+# in secrets.auto.tfvars (see terraform.tfvars.example). The API token must cover that zone too (Zone Read + DNS Edit). Empty = no DNS record yet.
+variable "lumolab_zone_id" {
+  description = "Cloudflare zone ID of lumolab.club (One Word). Empty skips its DNS record."
+  type        = string
+  default     = ""
+}
+
 variable "lab_ssh_public_key" {
   description = "SSH public key for the admin user on VMs created from cloud images."
   type        = string

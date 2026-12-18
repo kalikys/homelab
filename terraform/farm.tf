@@ -19,7 +19,9 @@ resource "proxmox_virtual_environment_vm" "farm" {
   description = "${local.farm.role}\n"
   tags        = ["farm"]
 
-  on_boot = true
+  # Stopped 2026-10-25 by the owner to free RAM for the Northgate platform; start with `qm start`.
+  on_boot = false
+  started = false
   startup {
     order = 8
   }

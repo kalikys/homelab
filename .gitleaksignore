@@ -1,2 +1,4 @@
 # IndexNow key: public by protocol, served at https://kalik8s.com/405c8b93c01449f83c38ae2d94029e22.txt
 419c21e0e14c77156726f2f9024c01b36a2a52b4:docs/superpowers/plans/2026-09-29-k8s-lab.md:generic-api-key:1951
+# Cloudflare zone_id/record_id pair in an import block, not a secret (2026-12-18)
+4bc53cf86f875af593656d4877f1a48427f35f39:terraform/imports.tf:generic-api-key:75

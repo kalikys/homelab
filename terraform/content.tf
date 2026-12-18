@@ -5,7 +5,7 @@ locals {
     ip        = "192.168.1.41"
     mac       = "BC:24:11:4B:38:41"
     cores     = 4
-    memory_mb = 6144
+    memory_mb = 4096
     disk_gb   = 80
     role      = "Content pipeline: videos and article drafts"
   }
@@ -18,7 +18,9 @@ resource "proxmox_virtual_environment_vm" "content" {
   description = "${local.content.role}\n"
   tags        = ["content"]
 
-  on_boot = true
+  # Stopped by the owner on 2026-10-30 (pipeline idle, RAM freed for the Kubernetes lab).
+  on_boot = false
+  started = false
   startup {
     order = 9
   }
@@ -37,6 +39,7 @@ resource "proxmox_virtual_environment_vm" "content" {
 
   memory {
     dedicated = local.content.memory_mb
+    floating  = 1024 # balloon, sized 2026-10-05
   }
 
   disk {

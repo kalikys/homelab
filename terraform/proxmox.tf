@@ -69,14 +69,16 @@ locals {
       keyctl      = true
       tun         = false
       dmz_ip      = null
+      # Audiobookshelf media (ZFS dataset made by hand on the host, 2026-12-18)
+      mounts = [{ volume = "/rpool/media/audiobooks", path = "/srv/media" }]
     }
     public = {
       vm_id       = 104
       description = "Public edge: CV site, Gatus status page, Cloudflare Tunnel"
       ip          = "192.168.1.11"
       mac         = "BC:24:11:24:32:AD"
-      cores       = 1
-      memory      = 768
+      cores       = 2
+      memory      = 1536
       swap        = 256
       disk_gb     = 6
       order       = 5
@@ -125,6 +127,15 @@ resource "proxmox_virtual_environment_container" "lxc" {
   disk {
     datastore_id = "local-zfs"
     size         = each.value.disk_gb
+  }
+
+  # Host bind mounts (pct mpN); only apps has one.
+  dynamic "mount_point" {
+    for_each = try(each.value.mounts, [])
+    content {
+      volume = mount_point.value.volume
+      path   = mount_point.value.path
+    }
   }
 
   initialization {

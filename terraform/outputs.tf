@@ -81,6 +81,6 @@ locals {
     public_routes = [for key in local.public_route_order : {
       hostname = local.public_routes[key].hostname
       guest    = local.public_routes[key].guest
-    } if key != "www"]
+    } if !contains(["www", "research", "punkt"], key) && !contains(local.other_zone_routes, key)] # noindex pages stay off the public diagram
   }
 }
