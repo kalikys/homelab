@@ -29,3 +29,19 @@ services/public/deploy.sh                       # deploy origin/main right now (
 ssh homeserver 'sudo pct exec 104 -- journalctl -u public-site-deploy -n 30'   # last runs
 ssh homeserver 'sudo pct exec 104 -- cat /opt/public/.deployed-sha'             # live commit
 ```
+
+## Temporary hand-made CV
+
+To serve a ready PDF instead of the generated CV, put it on the server (never in this public repo, it
+holds contacts) under the site-root name it replaces, then redeploy:
+
+```sh
+scp CV.pdf homeserver:/tmp/cv.pdf
+ssh homeserver 'sudo pct exec 104 -- mkdir -p /opt/public/cv-override \
+  && sudo pct push 104 /tmp/cv.pdf /opt/public/cv-override/Kalislav-Smirnov-CV.pdf \
+  && sudo pct push 104 /tmp/cv.pdf /opt/public/cv-override/Kalislav-Smirnov-CV-SK.pdf \
+  && sudo pct exec 104 -- env FORCE=1 /usr/local/sbin/public-site-deploy'
+```
+
+The CV links then get `?v=<hash of the override PDFs>`. To go back: remove `/opt/public/cv-override`
+and run the deploy with `FORCE=1`.
