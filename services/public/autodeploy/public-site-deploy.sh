@@ -45,6 +45,14 @@ main() {
     # whenever the CV sources change, and keep serving the cached one otherwise.
     local cv_ver
     cv_ver=$(git -C "$repo" rev-parse --short=10 "$sha:services/public/cvgen")
+
+    # Temporary hand-made CVs: PDFs in $CV_OVERRIDE (server only, they hold contacts) replace the generated
+    # site-root CVs of the same name. Remove the directory and run with FORCE=1 to go back to the generated ones.
+    local override=${CV_OVERRIDE:-/opt/public/cv-override}
+    if compgen -G "$override/Kalislav-Smirnov-CV*.pdf" >/dev/null; then
+        cp "$override"/Kalislav-Smirnov-CV*.pdf "$stage/"
+        cv_ver=$(cat "$override"/Kalislav-Smirnov-CV*.pdf | sha256sum | cut -c1-10)
+    fi
     find "$stage" -name '*.html' -exec sed -i -E \
         "s#(href=\"(https://kalik8s\.com)?/(cv/)?Kalislav-Smirnov-[A-Za-z-]+\.(pdf|docx|txt))\"#\1?v=$cv_ver\"#g" {} +
     chmod -R a+rX "$stage"
