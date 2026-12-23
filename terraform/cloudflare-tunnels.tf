@@ -13,6 +13,14 @@ locals {
       ]
     }
 
+    # seller-platform, cloudflared runs in the compose project on VM 292 "seller-prod".
+    seller = {
+      name = "seller"
+      ingress = [
+        { hostname = "seller.${var.cloudflare_zone}", service = "http://caddy:80", path = null },
+      ]
+    }
+
     # Tapeclip (ex-Vibeo) API and landing, cloudflared runs next to the server on VM 260.
     # Only the paths the app serves publicly are routed; everything else gets the 404 rule.
     vibeo = {
@@ -29,6 +37,7 @@ locals {
   # DNS name -> tunnel key and zone. Every record is a proxied CNAME to the tunnel.
   app_tunnel_records = {
     "consulting.${var.cloudflare_zone}" = { tunnel = "consulting", zone_id = local.public_zone_id }
+    "seller.${var.cloudflare_zone}"     = { tunnel = "seller", zone_id = local.public_zone_id }
     "vibeo-api.${var.cloudflare_zone}"  = { tunnel = "vibeo", zone_id = local.public_zone_id }
     "tapeclip.${var.cloudflare_zone}"   = { tunnel = "vibeo", zone_id = local.public_zone_id }
     "tapeclip.app"                      = { tunnel = "vibeo", zone_id = local.tapeclip_zone_id }
